@@ -2,7 +2,6 @@
 #include <iostream>
 #include <ostream>
 #include <string>
-#include <unordered_map>
 
 int main() {
   const std::string FILENAME = "day02.txt";
@@ -14,6 +13,7 @@ int main() {
   }
 
   const std::string COLORS = "roygbv";
+  const int K = 6;
 
   std::string s;
   f >> s;
@@ -23,31 +23,26 @@ int main() {
   for (char c : s) {
     do {
       distance++;
-    } while (COLORS[distance % COLORS.size()] != c);
+    } while (COLORS[distance % K] != c);
   }
 
   std::cout << distance << '\n';
 
-  std::unordered_map<char, int> counter{};
-  for (char c : s) {
-    counter[c]++;
-  }
+  // part 2:
+  // optimal arrangement is all Rs, Vs, Bs, Gs, ...
+  // distance of (N - 1) full laps plus final stretch
 
-  int optimal = counter[COLORS[0]] * COLORS.size();
-  int i = COLORS.size() - 1;
-  int j = 0;
+  int lastLap = K;
 
-  while (i > 0) {
-    int count = counter[COLORS[i]];
-    if (count > 0) {
-      int nextDist = (j == 0) ? i : (COLORS.size() - j) + i;
-      optimal += nextDist + (count - 1) * COLORS.size();
-      j = i;
+  // calculate minimum distance from 'r'
+  for (int i = 1; i < K; ++i) {
+    if (s.find(COLORS[i]) != std::string::npos) {
+      lastLap = i;
+      break;
     }
-
-    i--;
   }
-  std::cout << '\n';
+
+  int optimal = s.empty() ? 0 : (s.size() - 1) * K + lastLap;
   std::cout << optimal << '\n';
 
   return 0;
