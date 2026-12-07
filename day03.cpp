@@ -25,10 +25,18 @@ int main() {
       if (trees[i][j] != '#') {
         continue;
       }
-      for (int k = 1; i + k < trees.size() && j + k < trees[0].size(); k++) {
-        if (trees[i + k][j + k] == '#' && trees[i + k][j] == '#' &&
-            trees[i][j + k] == '#') {
-          count++;
+      for (int a = 1; i + a < trees.size(); a++) {
+        for (int b = 0; j + b < trees[0].size(); b++) {
+          if (i - b < 0 || j + a >= trees[0].size() ||
+              i - b + a >= trees.size() || j + a + b >= trees[0].size()) {
+            continue;
+          }
+          if (trees[i + a][j + b] == '#' &&      // counterclockwise
+              trees[i - b][j + a] == '#' &&      // clockwise
+              trees[i - b + a][j + a + b] == '#' // diagonal
+          ) {
+            count++;
+          }
         }
       }
     }
