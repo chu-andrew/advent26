@@ -4,21 +4,20 @@
 #include <string_view>
 
 int countInstructions(std::string_view s) {
-  for (int w = 1; w < s.size(); w++) {
-    std::string code(s.begin(), s.begin() + w);
-
+  int n = s.size();
+  for (int w = 1; w < n; w++) {
     bool covers = true;
-    for (int i = w; i < s.size(); i++) {
-      char a = code[i % w];
-      char b = s[i];
-
-      if (b == '?') {
-        continue;
-      } else if (a == '?') {
-        code[i % w] = b;
-      } else if (a != b) {
-        covers = false;
-        break;
+    for (int i = 0; covers && i < w; i++) {
+      char expected = s[i];
+      for (int j = i + w; j < n; j += w) {
+        if (s[j] != '?') {
+          if (expected == '?') {
+            expected = s[j];
+          } else if (s[j] != expected) {
+            covers = false;
+            break;
+          }
+        }
       }
     }
 
@@ -27,7 +26,7 @@ int countInstructions(std::string_view s) {
     }
   }
 
-  return s.size();
+  return n;
 }
 
 int main() {
