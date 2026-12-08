@@ -1,6 +1,5 @@
 #include <fstream>
 #include <iostream>
-#include <ostream>
 #include <string>
 #include <string_view>
 
@@ -42,12 +41,16 @@ int main() {
 
   int total = 0;
   std::string s{};
+  std::string ss{};
   while (f >> s) {
     int count = countInstructions(s);
     total += count;
+
+    ss += s;
   }
 
   std::cout << total << '\n';
+  std::cout << countInstructions(ss) << '\n';
 
   return 0;
 }
